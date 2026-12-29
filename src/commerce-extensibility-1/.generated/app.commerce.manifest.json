@@ -1,0 +1,43 @@
+{
+  "eventing": {
+    "commerce": [
+      {
+        "events": [
+          {
+            "description": "Send a welcome notification when a new customer account is committed.",
+            "fields": [
+              {
+                "name": "id"
+              },
+              {
+                "name": "email"
+              },
+              {
+                "name": "created_at"
+              },
+              {
+                "name": "updated_at"
+              }
+            ],
+            "label": "Customer Saved After Commit",
+            "name": "observer.customer_save_commit_after",
+            "runtimeActions": [
+              "customer-welcome/handle-customer-welcome"
+            ]
+          }
+        ],
+        "provider": {
+          "description": "Customer account save events for the welcome notifier.",
+          "label": "Customer Welcome Events"
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "description": "Notifies an external welcome service when a genuinely new Commerce customer account is created, via asynchronous Commerce eventing.",
+    "displayName": "Customer Welcome Notifier",
+    "id": "customer-welcome-notifier",
+    "upgradeMode": "manual",
+    "version": "1.0.0"
+  }
+}
